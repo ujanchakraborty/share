@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; media-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Private</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="lock"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span id="lock">Private and encrypted</span></p>
+  <div id="skill">
+    <div id="text">
+      <h1 id="title">A private Claude skill</h1>
+      <p id="line" class="line">It opens only with the full link its owner sent, including the part after the #.</p>
+      <div id="actions" hidden>
+        <button id="copy" class="primary" type="button">Copy message for Claude</button>
+        <button id="zip" type="button">Download as .zip</button>
+        <p id="said" class="said" role="status"></p>
+      </div>
+    </div>
+    <div id="stage" hidden></div>
+  </div>
+  <div id="all" hidden>
+    <input id="find" type="search" placeholder="Find a skill" aria-label="Find a skill" autocomplete="off">
+    <p id="none" class="line" role="status" hidden>No skill with that name.</p>
+    <ul id="grid"></ul>
+  </div>
+  <section id="guide">
+    <h2>Add it to Claude Code</h2>
+    <ol>
+      <li id="step">Copy the message above, or just the full link of this page.</li>
+      <li>Paste it into Claude Code, in the desktop app or the terminal, and send it.</li>
+      <li>Claude adds it and tells you what your computer still needs.</li>
+    </ol>
+    <details id="hand">
+      <summary>What Claude runs</summary>
+      <p>Download <a id="tool" href="install.py">install.py</a>, a short script you can read first, and run it with the full link in quotes:</p>
+      <pre><code id="cmd">python install.py "&lt;full link, including everything after the #&gt;"</code></pre>
+      <p>It checks the package's signature, decrypts it on your computer and puts one folder per skill into <code>~/.claude/skills</code>. An older copy is kept as a backup. It installs no programs. On a Mac, use <code>python3</code>.</p>
+    </details>
+  </section>
+  <section id="needs" hidden><h2>What it needs</h2><ul id="list"></ul></section>
+  <footer id="foot">Please do not pass this link on. Anyone who has it can open the skill.</footer>
+</main>
+</body>
+</html>
